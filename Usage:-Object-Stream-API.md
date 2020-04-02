@@ -235,22 +235,67 @@ https://api.mksmart.org/data/query/707d796b-7311-4c74-9255-02bced129463/ \
 
 #### PHP (cURL)
 ```php
+$curl = curl_init();
+ 
+$username = "3486133f-fbb1-428d-8e83-d7aa39860cf5";
+$password = "";
+ 
+curl_setopt_array($curl, array(
+ CURLOPT_URL =&gt; "https://api.mksmart.org/data/query/707d796b-7311-4c74-9255-02bced129463/",
+ CURLOPT_USERPWD =&gt; ($username . ":" . $password),
+ CURLOPT_RETURNTRANSFER =&gt; true,
+ CURLOPT_ENCODING =&gt; "",
+ CURLOPT_MAXREDIRS =&gt; 10,
+ CURLOPT_TIMEOUT =&gt; 30,
+ CURLOPT_HTTP_VERSION =&gt; CURL_HTTP_VERSION_1_1,
+ CURLOPT_CUSTOMREQUEST =&gt; "POST",
+ CURLOPT_POSTFIELDS =&gt; "{ \"sensorStatus\": \"on\", \"sensorType\": \"humidity\", \"humidity\": { \"$gte\": 65 } }",
+ CURLOPT_HTTPHEADER =&gt; array(
+  "Content-Type: application/json"
+ ),
+));
+ 
+$response = curl_exec($curl);
+$err = curl_error($curl);
+ 
+curl_close($curl);
+ 
+if ($err) {
+ echo "cURL Error #:" . $err;
+} else {
+ echo $response;
+}
 ```
 
 #### Python (requests)
 ```python
+import requests
+ 
+url = "https://api.mksmart.org/data/query/707d796b-7311-4c74-9255-02bced129463/"
+ 
+auth = ("3486133f-fbb1-428d-8e83-d7aa39860cf5","")
+payload = "{\"sensorStatus\": \"on\", \"sensorType\": \"humidity\", \"humidity\": { \"$gte\": 65 } }"
+headers = {
+ 'Content-Type': "application/json"
+ }
+ 
+response = requests.post(url, data=payload, headers=headers, auth=auth)
+ 
+print(response.text)
 ```
 
-MongoDB provides a sophisticated query language that offers similar functionality to that available in SQL. We recommend taking a look at the full documentation on constructing MongoDB-style query documents which is available here.
-Update
+MongoDB provides a sophisticated query language that offers similar functionality to that available in SQL. We recommend taking a look at the [full documentation on constructing MongoDB-style query documents which is available here](https://docs.mongodb.com/manual/tutorial/query-documents/).
+
+## Update
 Individual datapoints can be updated, using the HTTP PUT method against the following URI
  
-https://<api-factory location>/object/<dataset-uuid>/<_id>
+https://\<api-factory location\>/object/\<dataset-uuid\>/\<_id\>
  
-Use Basic Authentication to authenticate the request, with the dataset access key being supplied as both the authentication username and password. Once again, as with creating the original datapoint, the new datapoint should be formatted as a JSON document and passed as the HTTP request body, using application/json as a Content-Type HTTP request header.
+Use Basic Authentication to authenticate the request, with the dataset access key being supplied as both the authentication username and password. Once again, as with creating the original datapoint, the new datapoint should be formatted as a JSON document and passed as the HTTP request body, using `application/json` as a Content-Type HTTP request header.
  
-Note that the id of a datapoint cannot be changed during the update process – any new _id attribute included in the new JSON document will be ignored.
-Delete
+Note that the `_id` attribute of a datapoint cannot be changed during the update process – any new `_id` attribute included in the new JSON document will be ignored.
+
+## Delete
 Individual datapoints can be permanently deleted, using the HTTP DELETE method against the following URI
  
-https://<api-factory location>/object/<dataset-uuid>/<_id>
+https://\<api-factory location\>/object/\<dataset-uuid\>/\<_id\>
