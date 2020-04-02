@@ -31,6 +31,6 @@ Example:
 ```
 curl -X POST "http://portal-dev-tmp.datahub.kmi.open.ac.uk/api-factory/management/permissions/3f81d975-c2e1-4f12-a999-b63a76092a80?dataset-uuid=59e8d315-d57e-4b1e-83a2-b144d49b36d5&read=1&write=0" -H "accept: */*" -H "Authorization: Basic YWRtaW46cGFzc3dvcmQxMjM="
 ```
-*[metione GET methods? They return MongoDB-heavy responses]*
+*[GET methods here]*
  
 
