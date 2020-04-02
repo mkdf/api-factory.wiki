@@ -12,6 +12,7 @@ Within the api-factory installation folder, install dependencies using composer:
 cd <folder_name>
 composer install
 Edit config.php with your MongoDB host, port and database name
+
 ```php
 <?php
 return [
@@ -20,7 +21,10 @@ return [
         'port' => '27017',
         'database' => '<database_name>',
     ],
-];```
+];
+```
+
+
 Configure the web-based Swagger API tools. Locate the following section toward the bottom of the following two files:
 Swagger-api-factory.json
 management/swagger-api-factory-management.json
