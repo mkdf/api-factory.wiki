@@ -91,7 +91,7 @@ print(response.text)
 ```
 
 ### Additional annotations to your data
-Note that, as data gets added to your dataset, the API will automatically annotate your JSON documents with some additional values. These help add context to your data and can be useful when constructing queries to return specific ranges of data. These additional fields can be distinguished from your own fields as they are preceded with an underscore:
+Note that, as data gets added to your dataset, the API will automatically annotate your JSON documents with some additional values. These help add context to your data and can be useful when constructing queries to return specific ranges of data. These additional fields can be distinguished from your own fields as they are preceded with an underscore:  
 `_datasetid`: The UUID of the dataset the JSON document was added to  
 `_timestamp`: The UNIX timestamp indicating when the data point was added to the dataset  
 `_timestamp_year`: The year component of the timestamp  
@@ -190,7 +190,7 @@ The simplest query, an empty JSON document, will return all data points:
 {}
 ```
 
-To specify equality conditions, use <field>:<value> expressions in the query filter document:
+To specify equality conditions, use \<field\>:\<value\> expressions in the query filter document:
 ```json
 {
   "sensorStatus": "on"
