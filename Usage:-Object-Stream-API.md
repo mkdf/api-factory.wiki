@@ -2,7 +2,7 @@ The Object Stream API is the main component of the API Factory and enables users
  
 API methods are documented and can be tested using the web tools provided at:
  
-http://<yourdomain>/<installation folder>/ 
+http://\<yourdomain\>/\<installation folder\>/ 
  
 Before testing the API methods, use the **`Authorize`** button at the top right of the page. You should authenticate using the specific dataset key as both the username and password.
  
@@ -90,33 +90,20 @@ response = requests.post(url, data=payload, headers=headers, auth=auth)
 print(response.text)
 ```
 
-Additional annotations to your data
+### Additional annotations to your data
 Note that, as data gets added to your dataset, the API will automatically annotate your JSON documents with some additional values. These help add context to your data and can be useful when constructing queries to return specific ranges of data. These additional fields can be distinguished from your own fields as they are preceded with an underscore:
-_datasetid: The UUID of the dataset the JSON document was added to
-_timestamp: The UNIX timestamp indicating when the data point was added to the dataset
-_timestamp_year: The year component of the timestamp
-_timestamp_month: The month component of the timestamp
-_timestamp_day: The day (of the month) component of the timestamp
-_timestamp_hour: The hour component of the timestamp
-_timestamp_minute: The minute component of the timestamp
-_timestamp_second: The second component of the timestamp
+`_datasetid`: The UUID of the dataset the JSON document was added to
+`_timestamp`: The UNIX timestamp indicating when the data point was added to the dataset
+`_timestamp_year`: The year component of the timestamp
+`_timestamp_month`: The month component of the timestamp
+`_timestamp_day`: The day (of the month) component of the timestamp
+`_timestamp_hour`: The hour component of the timestamp
+`_timestamp_minute`: The minute component of the timestamp
+`_timestamp_second`: The second component of the timestamp
 Be aware that the timestamp values added to your data reflect the time at which the JSON document was added to your dataset via the API, not the time at which a sensor value, for example, was read from a sensor. This should be considered when batch processing large amounts of data and writing to your dataset in bulk.
  
 A data point that has been annotated with additional fields may look as follows:
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
+```json
 {
   "sensorId": "Sensor123",   
   "sensorStatus": "on", 
@@ -131,49 +118,95 @@ A data point that has been annotated with additional fields may look as follows:
   "_timestamp_minute": "52",
   "_timestamp_second": "58"
 }
-Read
-A dataset can be queried through a HTTP POST request with Basic Authentication, with the dataset access key being supplied as both the authentication username and password.. The dataset query URL is as follows:
+```
+
+## Read
+A dataset can be queried through a HTTP POST request with Basic Authentication, with the dataset access key being supplied as both the authentication username and password. The dataset query URL is as follows:
  
-https://<api-factory location>/query/<dataset-uuid>/
+https://\<api-factory location\>/query/\<dataset-uuid\>/
  
 Making a simple POST request to this URL, with the appropriate authentication, will return all the data points from this dataset as an array of JSON documents. 
  
-Examples
-cURL
-1
+### Examples
+#### cURL
+```
 curl -X POST https://api.mksmart.org/data/query/707d796b-7311-4c74-9255-02bced129463 -u 3486133f-fbb1-428d-8e83-d7aa39860cf5
-PHP (cURL)
-Python (requests)
-Specifying a query
-A reading request can be refined using a query over the fields of data points contained in the specified dataset. The Object Stream API allows the use of MongoDB’s query language to filter requests. The query document should be constructed and passed in the body of the HTTP POST request, specifying application/json as a Content-Type HTTP request header.
+```
+
+#### PHP (cURL)
+```php	
+$curl = curl_init();
+ 
+$username = "3486133f-fbb1-428d-8e83-d7aa39860cf5";
+$password = "";
+ 
+curl_setopt_array($curl, array(
+ CURLOPT_URL =&gt; "https://api.mksmart.org/data/query/707d796b-7311-4c74-9255-02bced129463/",
+ CURLOPT_USERPWD =&gt; ($username . ":" . $password),
+ CURLOPT_RETURNTRANSFER =&gt; true,
+ CURLOPT_ENCODING =&gt; "",
+ CURLOPT_MAXREDIRS =&gt; 10,
+ CURLOPT_TIMEOUT =&gt; 30,
+ CURLOPT_HTTP_VERSION =&gt; CURL_HTTP_VERSION_1_1,
+ CURLOPT_CUSTOMREQUEST =&gt; "POST",
+ CURLOPT_POSTFIELDS =&gt; "",
+ CURLOPT_HTTPHEADER =&gt; array(
+  "Content-Type: application/json"
+ ),
+));
+ 
+$response = curl_exec($curl);
+$err = curl_error($curl);
+ 
+curl_close($curl);
+ 
+if ($err) {
+ echo "cURL Error #:" . $err;
+} else {
+ echo $response;
+}
+```
+
+#### Python (requests)
+```python
+url = "https://api.mksmart.org/data/query/707d796b-7311-4c74-9255-02bced129463/"
+ 
+auth = ("3486133f-fbb1-428d-8e83-d7aa39860cf5","")
+payload = ""
+headers = {
+ 'Content-Type': "application/json"
+ }
+ 
+response = requests.post(url, data=payload, headers=headers, auth=auth)
+ 
+print(response.text)
+```
+
+### Specifying a query
+A reading request can be refined using a query over the fields of data points contained in the specified dataset. The Object Stream API allows the use of MongoDB’s query language to filter requests. The query document should be constructed and passed in the body of the HTTP POST request, specifying `application/json` as a Content-Type HTTP request header.
  
 The simplest query, an empty JSON document, will return all data points:
-1
+```json
 {}
+```
+
 To specify equality conditions, use <field>:<value> expressions in the query filter document:
-1
-2
-3
+```json
 {
   "sensorStatus": "on"
 }
+```
+
 Multiple equality conditions can be specified, using commas to separate them:
-1
-2
-3
-4
+```json
 {
   "sensorStatus": "on",
   "sensorType": "humidity"
 }
+```
+
 Query operators can be used to construct more sophisticated queries and filter on a range of conditions. For example, to select values greater than or equal to a particular value, the $gte operator can be used:
-1
-2
-3
-4
-5
-6
-7
+```json
 {
   "sensorStatus": "on",
   "sensorType": "humidity",
@@ -181,20 +214,12 @@ Query operators can be used to construct more sophisticated queries and filter o
     "$gte": 65
   }
 }
-Examples
+```
+
+### Examples
 Putting the above query into practice within a script would look like the following:
-cURL
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
+#### cURL
+```
 curl -X POST \
 https://api.mksmart.org/data/query/707d796b-7311-4c74-9255-02bced129463/ \
 -u 3486133f-fbb1-428d-8e83-d7aa39860cf5
@@ -206,8 +231,16 @@ https://api.mksmart.org/data/query/707d796b-7311-4c74-9255-02bced129463/ \
 "$gte": 65
 }
 }'
-PHP (cURL)
-Python (requests)
+```
+
+#### PHP (cURL)
+```php
+```
+
+#### Python (requests)
+```python
+```
+
 MongoDB provides a sophisticated query language that offers similar functionality to that available in SQL. We recommend taking a look at the full documentation on constructing MongoDB-style query documents which is available here.
 Update
 Individual datapoints can be updated, using the HTTP PUT method against the following URI
