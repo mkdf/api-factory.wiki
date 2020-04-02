@@ -21,8 +21,15 @@ curl -X PUT "http://portal-dev-tmp.datahub.kmi.open.ac.uk/api-factory/management
 ```
  
 ## Permissions
-Permissions can be assigned to datasets using the permissions API method. A call to this method uses the following URL:  
+Permissions can be assigned to datasets using the permissions API method. A HTTP PUT call to this method uses the following URL to set permissions:  
 
 https://\<api-factory location\>/management/permissions/\<dataset-uuid\>?key=\<key\>&read=[1/0]&write=[1/0]
+
+Note the use of the `read` and `write` URL parameters which should be set to `1` or `0` to control dataset permissions accordingly. If an existing key is used, the permissions for that key will be updated accordingly, else a new key will be created.
+
+Example:
+```
+curl -X POST "http://portal-dev-tmp.datahub.kmi.open.ac.uk/api-factory/management/permissions/3f81d975-c2e1-4f12-a999-b63a76092a80?dataset-uuid=59e8d315-d57e-4b1e-83a2-b144d49b36d5&read=1&write=0" -H "accept: */*" -H "Authorization: Basic YWRtaW46cGFzc3dvcmQxMjM="
+```
  
 
