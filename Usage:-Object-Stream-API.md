@@ -286,6 +286,12 @@ print(response.text)
 
 MongoDB provides a sophisticated query language that offers similar functionality to that available in SQL. We recommend taking a look at the [full documentation on constructing MongoDB-style query documents which is available here](https://docs.mongodb.com/manual/tutorial/query-documents/).
 
+### Limiting the number of results
+By default, the API is configured to only return 100 objects when a read request is made. The query limit can be changed by appending a `query` parameter to the URL when making the request. For eaxmple, this cURL request has been modified to increase the query limit to 200:  
+```
+curl -X POST https://api.mksmart.org/data/query/707d796b-7311-4c74-9255-02bced129463?query=200 -u 3486133f-fbb1-428d-8e83-d7aa39860cf5
+```
+
 ## Update
 Individual datapoints can be updated, using the HTTP PUT method against the following URI
  
