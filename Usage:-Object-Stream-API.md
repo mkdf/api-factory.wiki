@@ -40,7 +40,55 @@ curl -X POST \
 ```
 
 #### PHP (cURL)
+```php
+	
+$curl = curl_init();
+$username = "3486133f-fbb1-428d-8e83-d7aa39860cf5";
+$password = "";
+ 
+curl_setopt_array($curl, array(
+ CURLOPT_URL =&gt; "https://api.mksmart.org/data/object/baff61f3-47f7-4f8b-81db-9588c7e44762",
+ CURLOPT_USERPWD =&gt; ($username . ":" . $password),
+ CURLOPT_RETURNTRANSFER =&gt; true,
+ CURLOPT_ENCODING =&gt; "",
+ CURLOPT_MAXREDIRS =&gt; 10,
+ CURLOPT_TIMEOUT =&gt; 30,
+ CURLOPT_HTTP_VERSION =&gt; CURL_HTTP_VERSION_1_1,
+ CURLOPT_CUSTOMREQUEST =&gt; "POST",
+ CURLOPT_POSTFIELDS =&gt; "{\"sensorId\": \"Sensor123\", \"sensorStatus\": \"on\",\"sensorType\": \"humidity\",\"humidity\": 68}",
+ CURLOPT_HTTPHEADER =&gt; array(
+ "Content-Type: application/json"
+ ),
+));
+ 
+$response = curl_exec($curl);
+$err = curl_error($curl);
+ 
+curl_close($curl);
+ 
+if ($err) {
+ echo "cURL Error #:" . $err;
+} else {
+ echo $response;
+}
+```
+
 #### Python (requests)
+```python
+import requests
+ 
+url = "https://api.mksmart.org/data/object/baff61f3-47f7-4f8b-81db-9588c7e44762"
+ 
+auth = ("3486133f-fbb1-428d-8e83-d7aa39860cf5","")
+payload = "{\"sensorId\": \"Sensor123\", \"sensorStatus\": \"on\", \"sensorType\": \"humidity\",\"humidity\": 68,}"
+headers = {
+ 'Content-Type': "application/json"
+ }
+ 
+response = requests.post(url, data=payload, headers=headers, auth=auth)
+ 
+print(response.text)
+```
 
 Additional annotations to your data
 Note that, as data gets added to your dataset, the API will automatically annotate your JSON documents with some additional values. These help add context to your data and can be useful when constructing queries to return specific ranges of data. These additional fields can be distinguished from your own fields as they are preceded with an underscore:
