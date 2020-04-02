@@ -1,1 +1,28 @@
-usage documentation...
+The Management API is used for creating new datasets and managing dataset permissions via the use of keys.  
+
+API methods are documented and can be tested using the web tools provided at:  
+
+http://\<yourdomain\>/\<installation folder\>/management/. 
+
+Before testing the API methods, use the **`Authorize`** button at the top right of the page, logging in using the username and password mentioned in Step 1 of the installation instructions.
+
+## Datasets
+New datasets can be created by using the PUT method against the following URL:
+ 
+https://\<api-factory location\>/management/datasets/\<dataset-uuid\>?key=\<key\>
+ 
+Use Basic Authentication to authenticate the request, with a username and password that has appropriate rights for creating collections, users and roles within your database.
+ 
+Note that the key specified in URL query parameter will be assigned as the primary access key for this dataset and will be granted both read and write privileges. 
+ 
+Example:
+```
+curl -X PUT "http://portal-dev-tmp.datahub.kmi.open.ac.uk/api-factory/management/datasets/59e8d315-d57e-4b1e-83a2-b144d49b36d5?key=3f81d975-c2e1-4f12-a999-b63a76092a80" -H "accept: */*" -H "Authorization: Basic YWRtaW46cGFzc3dvcmQxMjM="
+```
+ 
+## Permissions
+Permissions can be assigned to datasets using the permissions API method. A call to this method uses the following URL:  
+
+https://\<api-factory location\>/management/permissions/\<dataset-uuid\>?key=\<key\>&read=[1/0]&write=[1/0]
+ 
+
