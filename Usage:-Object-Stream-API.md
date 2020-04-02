@@ -30,19 +30,18 @@ Data should be formatted as a JSON document and passed as the HTTP request body,
 Note that your datapoint may be given a unique ID of your choosing, by specifying the attribute `_id` within your document body. If the `_id` field is omitted, a unique value will be assigned to your datapoint automatically.
 
 ### Examples
-cURL
-1
-2
-3
-4
-5
+#### cURL
+```
 curl -X POST \ 
   https://api.mksmart.org/data/object/baff61f3-47f7-4f8b-81db-9588c7e44762 \ 
   -H 'Content-Type: application/json' \   
   -d '{"sensorId": "Sensor123", "sensorStatus": "on", "sensorType": "humidity", "humidity": 68}' \
   -u 3486133f-fbb1-428d-8e83-d7aa39860cf5
-PHP (cURL)
-Python (requests)
+```
+
+#### PHP (cURL)
+#### Python (requests)
+
 Additional annotations to your data
 Note that, as data gets added to your dataset, the API will automatically annotate your JSON documents with some additional values. These help add context to your data and can be useful when constructing queries to return specific ranges of data. These additional fields can be distinguished from your own fields as they are preceded with an underscore:
 _datasetid: The UUID of the dataset the JSON document was added to
