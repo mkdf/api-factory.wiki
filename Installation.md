@@ -26,13 +26,18 @@ return [
 
 
 Configure the web-based Swagger API tools. Locate the following section toward the bottom of the following two files:
-Swagger-api-factory.json
-management/swagger-api-factory-management.json
+* swagger-api-factory.json
+* management/swagger-api-factory-management.json
+
+```json
 "servers": [
     {
       "url": "https://<yourdomain>/<installation folder>/"
     }
   ],
+```
+
 The url should be updated to reflect the location of your API Factory installation. 
-SECURITY NOTE
-You should configure your web server to only allow requests to the API Factory (both the data stream API and management API) via SSL. The API Factory can operate in an unsecure environment but should only be allowed to do so on a private and secure network. Since username and password authentication is done using HTTP Basic Auth, all production use of the API Factory should happen via HTTPS.
+
+## SECURITY NOTE
+**You should configure your web server to only allow requests to the API Factory (both the data stream API and management API) via SSL. The API Factory can operate in an unsecure environment but should only be allowed to do so on a private and secure network. Since username and password authentication is done using HTTP Basic Auth, all production use of the API Factory should happen via HTTPS.**
