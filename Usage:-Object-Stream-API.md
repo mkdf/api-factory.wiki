@@ -92,14 +92,14 @@ print(response.text)
 
 ### Additional annotations to your data
 Note that, as data gets added to your dataset, the API will automatically annotate your JSON documents with some additional values. These help add context to your data and can be useful when constructing queries to return specific ranges of data. These additional fields can be distinguished from your own fields as they are preceded with an underscore:
-`_datasetid`: The UUID of the dataset the JSON document was added to
-`_timestamp`: The UNIX timestamp indicating when the data point was added to the dataset
-`_timestamp_year`: The year component of the timestamp
-`_timestamp_month`: The month component of the timestamp
-`_timestamp_day`: The day (of the month) component of the timestamp
-`_timestamp_hour`: The hour component of the timestamp
-`_timestamp_minute`: The minute component of the timestamp
-`_timestamp_second`: The second component of the timestamp
+`_datasetid`: The UUID of the dataset the JSON document was added to  
+`_timestamp`: The UNIX timestamp indicating when the data point was added to the dataset  
+`_timestamp_year`: The year component of the timestamp  
+`_timestamp_month`: The month component of the timestamp  
+`_timestamp_day`: The day (of the month) component of the timestamp  
+`_timestamp_hour`: The hour component of the timestamp  
+`_timestamp_minute`: The minute component of the timestamp  
+`_timestamp_second`: The second component of the timestamp  
 Be aware that the timestamp values added to your data reflect the time at which the JSON document was added to your dataset via the API, not the time at which a sensor value, for example, was read from a sensor. This should be considered when batch processing large amounts of data and writing to your dataset in bulk.
  
 A data point that has been annotated with additional fields may look as follows:
@@ -108,7 +108,7 @@ A data point that has been annotated with additional fields may look as follows:
   "sensorId": "Sensor123",   
   "sensorStatus": "on", 
   "sensorType": "humidity",
-  "humidity": 68
+  "humidity": 68,
   "_datasetid": "707d796b-7311-4c74-9255-02bced129463",
   "_timestamp": 1556110378,
   "_timestamp_year": "2019",
