@@ -6,11 +6,11 @@ http://\<yourdomain\>/\<installation folder\>/
  
 Before testing the API methods, use the **`Authorize`** button at the top right of the page. You should authenticate using the specific dataset key as both the username and password.
  
-The following API functionality is currently supported:
-[Write](#Write)
-Read
-Update
-Delete
+The following API functionality is currently supported:  
+[Write](#Write)  
+[Read](#Read)  
+[Update](#Update)  
+[Delete](#Delete)  
 
 ## Write
 Pushing new data to a dataset is performed through a HTTP POST request, using Basic Authentication, with the dataset access key being supplied as both the authentication username and password. The URL for pushing data using the API is as follows:
