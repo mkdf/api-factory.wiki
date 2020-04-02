@@ -1,4 +1,4 @@
-[Introduction]([Object Stream API](https://github.com/mkdf/api-factory/wiki/Usage:-Object-Stream-API) ) 
+[Introduction](https://github.com/mkdf/api-factory/wiki/Home) ) 
 [Installation](https://github.com/mkdf/api-factory/wiki/Installation)  
 ***
 **API usage:**  
