@@ -3,6 +3,8 @@ The Object Stream API is the main component of the API Factory and enables users
 API methods are documented and can be tested using the web tools provided at:
  
 http://\<yourdomain\>/\<installation folder\>/ 
+
+![Swagger API web tool](https://raw.githubusercontent.com/mkdf/api-factory/master/docs/swagger1.jpg)
  
 Before testing the API methods, use the **`Authorize`** button at the top right of the page. You should authenticate using the specific dataset key as both the username and password.
  
