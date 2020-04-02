@@ -14,6 +14,8 @@ https://\<api-factory location\>/management/datasets/\<dataset-uuid\>?key=\<key\
 Use Basic Authentication to authenticate the request, with a username and password that has appropriate rights for creating collections, users and roles within your database.
  
 Note that the key specified in URL query parameter will be assigned as the primary access key for this dataset and will be granted both read and write privileges. 
+
+*[GET method here]*
  
 Example:
 ```
