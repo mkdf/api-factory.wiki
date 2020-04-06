@@ -8,13 +8,20 @@ The API Factory requires the following software and has been tested with the ver
 * MongoDB extension for PHP (1.7.4)
 
 ## Installation instructions
-Ensure you have a MongoDB instance installed and running, with a new empty database ready for use with the API Factory and a user account with privileges for creating, modifying and deleting collections, users and roles within that database. [link]
+Ensure you have a MongoDB instance installed and running, with a new empty database ready for use with the API Factory and a user account with privileges for creating, modifying and deleting collections, users and roles within that database.  
+
+[MongoDB installation instructions are available here.](https://docs.mongodb.com/manual/installation/).  
+
 Clone the api-factory repository into a folder within your web server's document tree:
-git clone https://github.com/mkdf/api-factory.git <folder_name>
+`git clone https://github.com/mkdf/api-factory.git <folder_name>`
 Within the api-factory installation folder, install dependencies using composer:
+
+```
 cd <folder_name>
 composer install
-Edit config.php with your MongoDB host, port and database name
+```
+
+Edit `config.php` with your MongoDB host, port and database name
 
 ```php
 <?php
@@ -40,7 +47,10 @@ Configure the web-based Swagger API tools. Locate the following section toward t
   ],
 ```
 
-The url should be updated to reflect the location of your API Factory installation. 
+The url should be updated to reflect the location of your API Factory installation. Note that the API Factory can be installed at the root of your web domain if you wish.
+
+You should also update any references to information URLs and contact email addresses in the two JSON files:
+
 
 ## SECURITY NOTE
 **You should configure your web server to only allow requests to the API Factory (both the data stream API and management API) via SSL. The API Factory can operate in an unsecure environment but should only be allowed to do so on a private and secure network. Since username and password authentication is done using HTTP Basic Auth, all production use of the API Factory should happen via HTTPS.**
