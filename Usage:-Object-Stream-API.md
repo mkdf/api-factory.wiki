@@ -2,7 +2,7 @@ The Object Stream API is the main component of the API Factory and enables users
  
 API methods are documented and can be tested using the web tools provided at:
  
-http://\<yourdomain\>/\<installation folder\>/ 
+`http://\<yourdomain\>/\<installation folder\>/ `
 
 ![Swagger API web tool](https://raw.githubusercontent.com/mkdf/api-factory/master/docs/swagger1.jpg)
  
@@ -125,7 +125,7 @@ A data point that has been annotated with additional fields may look as follows:
 ## Read
 A dataset can be queried through a HTTP POST request with Basic Authentication, with the dataset access key being supplied as both the authentication username and password. The dataset query URL is as follows:
  
-https://\<api-factory location\>/query/\<dataset-uuid\>/
+`https://\<api-factory location\>/query/\<dataset-uuid\>/`
  
 Making a simple POST request to this URL, with the appropriate authentication, will return all the data points from this dataset as an array of JSON documents. 
  
@@ -297,7 +297,7 @@ curl -X POST https://api.mksmart.org/data/query/707d796b-7311-4c74-9255-02bced12
 ## Update
 Individual datapoints can be updated, using the HTTP PUT method against the following URI
  
-https://\<api-factory location\>/object/\<dataset-uuid\>/\<_id\>
+`https://\<api-factory location\>/object/\<dataset-uuid\>/\<_id\>`
  
 Use Basic Authentication to authenticate the request, with the dataset access key being supplied as both the authentication username and password. Once again, as with creating the original datapoint, the new datapoint should be formatted as a JSON document and passed as the HTTP request body, using `application/json` as a Content-Type HTTP request header.
  
@@ -306,4 +306,4 @@ Note that the `_id` attribute of a datapoint cannot be changed during the update
 ## Delete
 Individual datapoints can be permanently deleted, using the HTTP DELETE method against the following URI
  
-https://\<api-factory location\>/object/\<dataset-uuid\>/\<_id\>
+`https://\<api-factory location\>/object/\<dataset-uuid\>/\<_id\>`
