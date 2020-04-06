@@ -38,14 +38,14 @@ curl -X POST \
   https://api.mksmart.org/data/object/baff61f3-47f7-4f8b-81db-9588c7e44762 \ 
   -H 'Content-Type: application/json' \   
   -d '{"sensorId": "Sensor123", "sensorStatus": "on", "sensorType": "humidity", "humidity": 68}' \
-  -u 3486133f-fbb1-428d-8e83-d7aa39860cf5
+  -u 3486133f-fbb2-428d-8e83-d7aa39860cf5
 ```
 
 #### PHP (cURL)
 ```php
 	
 $curl = curl_init();
-$username = "3486133f-fbb1-428d-8e83-d7aa39860cf5";
+$username = "3486133f-fbb2-428d-8e83-d7aa39860cf5";
 $password = "";
  
 curl_setopt_array($curl, array(
@@ -81,7 +81,7 @@ import requests
  
 url = "https://api.mksmart.org/data/object/baff61f3-47f7-4f8b-81db-9588c7e44762"
  
-auth = ("3486133f-fbb1-428d-8e83-d7aa39860cf5","")
+auth = ("3486133f-fbb2-428d-8e83-d7aa39860cf5","")
 payload = "{\"sensorId\": \"Sensor123\", \"sensorStatus\": \"on\", \"sensorType\": \"humidity\",\"humidity\": 68,}"
 headers = {
  'Content-Type': "application/json"
@@ -132,14 +132,14 @@ Making a simple POST request to this URL, with the appropriate authentication, w
 ### Examples
 #### cURL
 ```
-curl -X POST https://api.mksmart.org/data/query/707d796b-7311-4c74-9255-02bced129463 -u 3486133f-fbb1-428d-8e83-d7aa39860cf5
+curl -X POST https://api.mksmart.org/data/query/707d796b-7311-4c74-9255-02bced129463 -u 3486133f-fbb2-428d-8e83-d7aa39860cf5
 ```
 
 #### PHP (cURL)
 ```php	
 $curl = curl_init();
  
-$username = "3486133f-fbb1-428d-8e83-d7aa39860cf5";
+$username = "3486133f-fbb2-428d-8e83-d7aa39860cf5";
 $password = "";
  
 curl_setopt_array($curl, array(
@@ -173,7 +173,7 @@ if ($err) {
 ```python
 url = "https://api.mksmart.org/data/query/707d796b-7311-4c74-9255-02bced129463/"
  
-auth = ("3486133f-fbb1-428d-8e83-d7aa39860cf5","")
+auth = ("3486133f-fbb2-428d-8e83-d7aa39860cf5","")
 payload = ""
 headers = {
  'Content-Type': "application/json"
@@ -224,7 +224,7 @@ Putting the above query into practice within a script would look like the follow
 ```
 curl -X POST \
 https://api.mksmart.org/data/query/707d796b-7311-4c74-9255-02bced129463/ \
--u 3486133f-fbb1-428d-8e83-d7aa39860cf5
+-u 3486133f-fbb2-428d-8e83-d7aa39860cf5
 -H 'Content-Type: application/json' \
 -d '{
 "sensorStatus": "on",
@@ -239,7 +239,7 @@ https://api.mksmart.org/data/query/707d796b-7311-4c74-9255-02bced129463/ \
 ```php
 $curl = curl_init();
  
-$username = "3486133f-fbb1-428d-8e83-d7aa39860cf5";
+$username = "3486133f-fbb2-428d-8e83-d7aa39860cf5";
 $password = "";
  
 curl_setopt_array($curl, array(
@@ -275,7 +275,7 @@ import requests
  
 url = "https://api.mksmart.org/data/query/707d796b-7311-4c74-9255-02bced129463/"
  
-auth = ("3486133f-fbb1-428d-8e83-d7aa39860cf5","")
+auth = ("3486133f-fbb2-428d-8e83-d7aa39860cf5","")
 payload = "{\"sensorStatus\": \"on\", \"sensorType\": \"humidity\", \"humidity\": { \"$gte\": 65 } }"
 headers = {
  'Content-Type': "application/json"
@@ -291,7 +291,7 @@ MongoDB provides a sophisticated query language that offers similar functionalit
 ### Limiting the number of results
 By default, the API is configured to only return 100 objects when a read request is made. The query limit can be changed by appending a `query` parameter to the URL when making the request. For example, this cURL request has been modified to increase the query limit to 200:  
 ```
-curl -X POST https://api.mksmart.org/data/query/707d796b-7311-4c74-9255-02bced129463?query=200 -u 3486133f-fbb1-428d-8e83-d7aa39860cf5
+curl -X POST https://api.mksmart.org/data/query/707d796b-7311-4c74-9255-02bced129463?query=200 -u 3486133f-fbb2-428d-8e83-d7aa39860cf5
 ```
 
 ## Update
