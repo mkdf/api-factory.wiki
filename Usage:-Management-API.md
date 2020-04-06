@@ -46,16 +46,34 @@ curl -X GET "https://api.mksmart.org/data/management/datasets/59e8d315-d57e-4b1e
 ```
  
 ## Permissions
+
+### Setting permissions
+
 Permissions can be assigned to datasets using the permissions API method. A HTTP POST call to this method uses the following URL to set permissions:  
 
-https://\<api-factory location\>/management/permissions/\<dataset-uuid\>?key=\<key\>&read=[1/0]&write=[1/0]
+`https://\<api-factory location\>/management/permissions/\<dataset-uuid\>?key=\<key\>&read=[1/0]&write=[1/0]`
 
 Note the use of the `read` and `write` URL parameters which should be set to `1` or `0` to control dataset permissions accordingly. If an existing key is used, the permissions for that key will be updated accordingly, else a new key will be created.
 
-Example:
+This API method is also called automatically, on creation of all datasets, with the supplied master key which is granted full read and write access to the dataset.
+
+#### Example
 ```
-curl -X POST "http://portal-dev-tmp.datahub.kmi.open.ac.uk/api-factory/management/permissions/3f81d975-c2e1-4f12-a999-b63a76092a80?dataset-uuid=59e8d315-d57e-4b1e-83a2-b144d49b36d5&read=1&write=0" -H "accept: */*" -H "Authorization: Basic YWRtaW46cGFzc3dvcmQxMjM="
+curl -X POST "https://api.mksmart.org/data/management/permissions/3f81d975-c2e1-4f12-a999-b63a76092a80?dataset-uuid=59e8d315-d57e-4b1e-83a2-b144d49b36d5&read=1&write=0" -H "accept: */*" -H "Authorization: Basic YQRtaW412cJWzc3dvvcmQxMjM="
 ```
-*[GET methods here]*
+### Retrieving permissions
+
+A summary of existing permissions can be obtained by performing a HTTP GET request on the Management API's *permissions* method. If no key is suppled, all permissions are retrieved. If a key is supplied, only for the permissions for that key are retrieved.
+
+#### Examples
+All permissions:
+```
+curl -X GET "https://api.mksmart.org/data/management/permissions" -H "accept: */*" -H "Authorization: Basic YQRtaW412cJWzc3dvvcmQxMjM="
+```
+
+Permissions for a single dataset:
+```
+curl -X GET "https://api.mksmart.org/data/management/permissions/key-id-12345" -H "accept: */*" -H "Authorization: Basic YQRtaW412cJWzc3dvvcmQxMjM="
+```
  
 
