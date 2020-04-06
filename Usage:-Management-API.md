@@ -20,23 +20,30 @@ Note that the key specified in the URL query parameter will be assigned as the p
 
 #### Example
 ```
-curl -X PUT "http://portal-dev-tmp.datahub.kmi.open.ac.uk/api-factory/management/datasets/59e8d315-d57e-4b1e-83a2-b144d49b36d5?key=3f81d975-c2e1-4f12-a999-b63a76092a80" -H "accept: */*" -H "Authorization: Basic YWRtaW46cGFzc3dvcmQxMjM="
+curl -X PUT "https://api.mksmart.org/data/management/datasets/59e8d315-d57e-4b1e-83a2-b144d49b36d5?key=3f81d975-c2e1-4f12-a999-b63a76092a80" -H "accept: */*" -H "Authorization: Basic YQRtaW412cJWzc3dvvcmQxMjM="
 ```
 
 ### Retrieve a list of datasets
 
 A list of datasets can be retrieved by making a HTTP GET request on the following URL, using the same authenitication method described above:
 
-`https://<api-factory location>/datasets/<dataset-uuid>`
+`https://<api-factory location>/management/datasets`
+
+#### Example
+```
+curl -X GET "https://api.mksmart.org/data/management/datasets" -H "accept: */*" -H "Authorization: Basic YQRtaW412cJWzc3dvvcmQxMjM="
+```
 
 ### Retrieve a single dataset
 
 Performing a HTTP GET request on the following URL will report the number of documents that the dataset contains. 
 
-`https://<api-factory location>/datasets/<dataset-uuid>`
- 
- 
+`https://<api-factory location>/management/datasets/<dataset-uuid>`
 
+#### Example
+```
+curl -X GET "https://api.mksmart.org/data/management/datasets/59e8d315-d57e-4b1e-83a2-b144d49b36d5" -H "accept: */*" -H "Authorization: Basic YQRtaW412cJWzc3dvvcmQxMjM="
+```
  
 ## Permissions
 Permissions can be assigned to datasets using the permissions API method. A HTTP POST call to this method uses the following URL to set permissions:  
