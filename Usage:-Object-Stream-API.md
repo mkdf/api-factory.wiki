@@ -307,3 +307,4 @@ Note that the `_id` attribute of a datapoint cannot be changed during the update
 Individual datapoints can be permanently deleted, using the HTTP DELETE method against the following URI
  
 `https://\<api-factory location\>/object/\<dataset-uuid\>/\<_id\>`
+:speech_balloon:
