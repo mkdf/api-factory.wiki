@@ -1,8 +1,11 @@
 ## Prerequisites
-* MongoDB [versions here]
-* Apache/PHP[versions here]
-* Composer[versions here]
-* MongoDB extensions for PHP[versions here]
+The API Factory requires the following software and has been tested with the version stated in parentheses.
+
+* MongoDB (1.14)
+* Apache (2.4.37)
+* PHP (7.2.11)
+* Composer (1.10.1)
+* MongoDB extension for PHP (1.7.4)
 
 ## Installation instructions
 Ensure you have a MongoDB instance installed and running, with a new empty database ready for use with the API Factory and a user account with privileges for creating, modifying and deleting collections, users and roles within that database. [link]
