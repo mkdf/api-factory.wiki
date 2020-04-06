@@ -63,7 +63,7 @@ curl -X POST "https://api.mksmart.org/data/management/permissions/3f81d975-c2e1-
 ```
 ### Retrieving permissions
 
-A summary of existing permissions can be obtained by performing a HTTP GET request on the Management API's *permissions* method. If no key is suppled, all permissions are retrieved. If a key is supplied, only for the permissions for that key are retrieved.
+A summary of existing permissions can be obtained by performing a HTTP GET request on the Management API's *permissions* method. If no key ID is suppled, all permissions are retrieved. If a key ID is supplied, only for the permissions for that key are retrieved.
 
 #### Examples
 All permissions:
