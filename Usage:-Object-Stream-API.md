@@ -1,4 +1,4 @@
-The Object Stream API is the main component of the API Factory and enables users to push and pull objectw from their datasets as well as making complex queries, updates and deletes on the data. Before interacting with a dataset, users should ensure they have a key with appropriate permissions on the dataset they are working with. Keys are generated and managed using the Management API. 
+The Object Stream API is the main component of the API Factory and enables users to push and pull object from their datasets as well as making complex queries, updates and deletes on the data. Before interacting with a dataset, users should ensure they have a key with appropriate permissions on the dataset they are working with. Keys are generated and managed using the Management API. 
  
 API methods are documented and can be tested using the web tools provided at:
  
