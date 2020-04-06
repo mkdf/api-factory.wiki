@@ -2,7 +2,7 @@ The Management API is used for creating new datasets and managing dataset permis
 
 API methods are documented and can be tested using the web tools provided at:  
 
-http://\<yourdomain\>/\<installation folder\>/management/. 
+`https://<api-factory location>/management/` 
 
 Before testing the API methods, use the **`Authorize`** button at the top right of the page, logging in using the username and password mentioned in Step 1 of the installation instructions.
 
@@ -12,7 +12,7 @@ Before testing the API methods, use the **`Authorize`** button at the top right 
 
 New datasets can be created by using the PUT method against the following URL:
  
-`https://\<api-factory location\>/management/datasets/\<dataset-uuid\>?key=\<key\>`
+`https://<api-factory location>/management/datasets/<dataset-uuid>?key=<key>`
  
 Use Basic Authentication to authenticate the request, with a username and password that has appropriate rights for creating collections, users and roles within your database.
  
