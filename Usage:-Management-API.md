@@ -18,6 +18,11 @@ Use Basic Authentication to authenticate the request, with a username and passwo
  
 Note that the key specified in the URL query parameter will be assigned as the primary access key for this dataset and will be granted both read and write privileges. 
 
+#### Example
+```
+curl -X PUT "http://portal-dev-tmp.datahub.kmi.open.ac.uk/api-factory/management/datasets/59e8d315-d57e-4b1e-83a2-b144d49b36d5?key=3f81d975-c2e1-4f12-a999-b63a76092a80" -H "accept: */*" -H "Authorization: Basic YWRtaW46cGFzc3dvcmQxMjM="
+```
+
 ### Retrieve a list of datasets
 
 A list of datasets can be retrieved by making a HTTP GET request on the following URL, using the same authenitication method described above:
@@ -31,10 +36,7 @@ Performing a HTTP GET request on the following URL will report the number of doc
 `https://<api-factory location>/datasets/<dataset-uuid>`
  
  
-Example:
-```
-curl -X PUT "http://portal-dev-tmp.datahub.kmi.open.ac.uk/api-factory/management/datasets/59e8d315-d57e-4b1e-83a2-b144d49b36d5?key=3f81d975-c2e1-4f12-a999-b63a76092a80" -H "accept: */*" -H "Authorization: Basic YWRtaW46cGFzc3dvcmQxMjM="
-```
+
  
 ## Permissions
 Permissions can be assigned to datasets using the permissions API method. A HTTP POST call to this method uses the following URL to set permissions:  
