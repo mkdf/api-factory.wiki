@@ -10,7 +10,7 @@ The API Factory requires the following software and has been tested with the ver
 ## Installation instructions
 Ensure you have a MongoDB instance installed and running, with a new empty database ready for use with the API Factory and a user account with privileges for creating, modifying and deleting collections, users and roles within that database.  
 
-[MongoDB installation instructions are available here.](https://docs.mongodb.com/manual/installation/).  
+[MongoDB installation instructions are available here](https://docs.mongodb.com/manual/installation/).  
 
 Clone the api-factory repository into a folder within your web server's document tree:
 `git clone https://github.com/mkdf/api-factory.git <folder_name>`
