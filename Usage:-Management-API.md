@@ -7,15 +7,29 @@ http://\<yourdomain\>/\<installation folder\>/management/.
 Before testing the API methods, use the **`Authorize`** button at the top right of the page, logging in using the username and password mentioned in Step 1 of the installation instructions.
 
 ## Datasets
+
+### Create a dataset
+
 New datasets can be created by using the PUT method against the following URL:
  
-https://\<api-factory location\>/management/datasets/\<dataset-uuid\>?key=\<key\>
+`https://\<api-factory location\>/management/datasets/\<dataset-uuid\>?key=\<key\>`
  
 Use Basic Authentication to authenticate the request, with a username and password that has appropriate rights for creating collections, users and roles within your database.
  
-Note that the key specified in URL query parameter will be assigned as the primary access key for this dataset and will be granted both read and write privileges. 
+Note that the key specified in the URL query parameter will be assigned as the primary access key for this dataset and will be granted both read and write privileges. 
 
-*[GET method here]*
+### Retrieve a list of datasets
+
+A list of datasets can be retrieved by making a HTTP GET request on the following URL, using the same authenitication method described above:
+
+`https://<api-factory location>/datasets/<dataset-uuid>`
+
+### Retrieve a single dataset
+
+Performing a HTTP GET request on the following URL will report the number of documents that the dataset contains. 
+
+`https://<api-factory location>/datasets/<dataset-uuid>`
+ 
  
 Example:
 ```
