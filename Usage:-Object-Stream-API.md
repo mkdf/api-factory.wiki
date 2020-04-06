@@ -4,7 +4,7 @@ API methods are documented and can be tested using the web tools provided at:
  
 `http://<api-factory location>/<installation folder>/ `
 
-![Swagger API web tool](https://raw.githubusercontent.com/mkdf/api-factory/master/docs/swagger1.jpg)
+![Swagger API web tool](https://raw.githubusercontent.com/mkdf/api-factory/master/docs/object_stream_api.jpg)
  
 Before testing the API methods, use the **`Authorize`** button at the top right of the page. You should authenticate using the specific dataset key as both the username and password.
  
