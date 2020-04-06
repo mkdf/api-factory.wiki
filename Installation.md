@@ -50,7 +50,12 @@ Configure the web-based Swagger API tools. Locate the following section toward t
 The url should be updated to reflect the location of your API Factory installation. Note that the API Factory can be installed at the root of your web domain if you wish.
 
 You should also update any references to information URLs and contact email addresses in the two JSON files:
-
+```
+   "termsOfService": "<your URL>",
+    "contact": {
+      "email": "<your email>"
+    },
+```
 
 ## SECURITY NOTE
 **You should configure your web server to only allow requests to the API Factory (both the data stream API and management API) via SSL. The API Factory can operate in an unsecure environment but should only be allowed to do so on a private and secure network. Since username and password authentication is done using HTTP Basic Auth, all production use of the API Factory should happen via HTTPS.**
