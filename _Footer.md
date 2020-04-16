@@ -1,1 +1,1 @@
-[Installation](wiki/Installation) [Management API]() [Object Stream API]()
+[Installation](wiki/Installation) | [Management API](wiki/Management API) | [Object Stream API]()
