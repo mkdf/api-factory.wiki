@@ -1,7 +1,7 @@
 ## Prerequisites
 The API Factory requires the following software and has been tested with the versions stated in parentheses.
 
-* MongoDB (1.14)
+* MongoDB (4.2.6)
 * Apache (2.4.37)
 * PHP (7.2.11)
 * Composer (1.10.1)
