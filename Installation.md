@@ -12,6 +12,8 @@ Ensure you have a MongoDB instance installed and running, with a new empty datab
 
 [MongoDB installation instructions are available here](https://docs.mongodb.com/manual/installation/).  
 
+[MongoDB instructions for enabling authentication and creating an admin user](https://docs.mongodb.com/manual/tutorial/enable-authentication/).  
+
 Clone the api-factory repository into a folder within your web server's document tree:
 `git clone https://github.com/mkdf/api-factory.git <folder_name>`
 Within the api-factory installation folder, install dependencies using composer:
