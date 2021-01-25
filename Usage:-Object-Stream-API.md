@@ -1,23 +1,27 @@
-The Object Stream API is the main component of the API Factory and enables users to push and pull object from their datasets as well as making complex queries, updates and deletes on the data. Before interacting with a dataset, users should ensure they have a key with appropriate permissions on the dataset they are working with. Keys are generated and managed using the Management API. 
+The Data Stream API is the main component of the API Factory and enables users to browse, push and pull objects from their datasets as well as make complex queries, updates and deletes on datasets. Before interacting with a dataset, users should ensure they have a key with appropriate permissions on the dataset they are working with. Keys are generated and managed using the Management API. 
  
-API methods are documented and can be tested using the web tools provided at:
+API methods are documented and can be tested using the Swagger web tools provided at:
  
-`http://<api-factory location>/<installation folder>/ `
+`http://<api-factory location>/ `
 
 ![Swagger API web tool](https://raw.githubusercontent.com/mkdf/api-factory/master/docs/object_stream_api.jpg)
  
 Before testing the API methods, use the **`Authorize`** button at the top right of the page. You should authenticate using the specific dataset key as both the username and password.
  
 The following API functionality is currently supported:  
+[Browse](#Browse)
 [Write](#Write)  
 [Read](#Read)  
 [Update](#Update)  
 [Delete](#Delete)  
 
+## Browse
+Browse docs...
+
 ## Write
 Pushing new data to a dataset is performed through a HTTP POST request, using Basic Authentication, with the dataset access key being supplied as both the authentication username and password. The URL for pushing data using the API is as follows:
  
-`https://<api-factory location>/object/<dataset-uuid>/`
+`https://<api-factory location>/object/<dataset-id>/`
  
 Data should be formatted as a JSON document and passed as the HTTP request body, using `application/json` as a Content-Type HTTP request header. A typical JSON document to be added to a dataset might look as follows:
 ```json
