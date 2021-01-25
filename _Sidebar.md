@@ -9,10 +9,10 @@
 
 * Introduction
 * API endpoints
-  * [browse](endpoint-browse)
-  * [object](endpoint-object)
-  * [schemas](endpoint-schemas)
-  * [sparql](endpoint-sparql)
+  * [browse](data-stream-browse)
+  * [object](data-stream-object)
+  * [schemas](data-stream-schemas)
+  * [sparql](data-stream-sparql)
 
 
 ### Management API
