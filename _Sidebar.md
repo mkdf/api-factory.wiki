@@ -1,7 +1,11 @@
 # API Factory
 
-## Section 1
+### Installation
 
-## Section 2
+### Data Stream API
 
-## Section 3
+### Management API
+
+### Add-ons
+
+### Examples
