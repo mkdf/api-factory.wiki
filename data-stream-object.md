@@ -7,6 +7,10 @@ All the main CRUD (create, read, update, delete) operations are handled using th
 * [Update](#Update)
 * [Delete](#Delete)
 
+## Read
+
+Read docs...
+
 ## Write
 
 Pushing new data to a dataset is performed through a HTTP POST request, using Basic Authentication, with the dataset access key being supplied as both the authentication username and password. The URL for pushing data using the API is as follows:
@@ -115,3 +119,11 @@ A data point that has been annotated with additional fields may look as follows:
   "_timestamp_second": "58"
 }
 ```
+
+## Update
+
+Update docs...
+
+## Delete
+
+Delete docs...
