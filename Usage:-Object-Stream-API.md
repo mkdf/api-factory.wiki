@@ -16,7 +16,7 @@ The following API functionality is currently supported:
 [Delete](#Delete)  
 
 ## Browse
-Browse docs...
+The API’s browse endpoint is used for browsing datasets, with full control over filters, pagination and sorting of result sets. 
 
 ## Write
 Pushing new data to a dataset is performed through a HTTP POST request, using Basic Authentication, with the dataset access key being supplied as both the authentication username and password. The URL for pushing data using the API is as follows:
