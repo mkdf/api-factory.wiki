@@ -2,8 +2,8 @@
 
 ### Installation
 
-* Link 1
-* Link 2
+* [Standard installation](Installation)
+* [Docker images](Docker-images)
 
 ### Data Stream API
 
