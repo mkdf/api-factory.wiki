@@ -1,0 +1,1 @@
+Data Stream API: 'sparql' endpoint
