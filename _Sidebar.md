@@ -12,7 +12,7 @@
   * [browse](data-stream-browse)
   * [object](data-stream-object)
   * [schemas](data-stream-schemas)
-  * [sparql](data-stream-sparql)
+  * [sparql](data-stream-sparql) (_optional_)
 
 
 ### Management API
